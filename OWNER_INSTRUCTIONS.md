@@ -1,45 +1,31 @@
 # Zapier Integration — Owner Handoff Checklist
 
-> One-time setup to publish the Klinky Zapier app. See [REGISTRATION.md](./REGISTRATION.md) for full details on each step.
+> One-time setup to publish the Klinky Zapier app.
 
 ---
 
-## Prerequisites
+## Status
 
 - [x] Account at [developer.zapier.com](https://developer.zapier.com)
-- [ ] Zapier CLI authenticated (deploy key in `~/.zapierrc`)
-- [x] Node 22 installed (required — see `package.json` engines)
+- [x] Deploy key configured locally (`~/.zapierrc`)
+- [x] App registered: **Klinky** (`App245313`)
+- [x] Version **1.0.0** pushed
+- [ ] Platform profile (logo + URLs)
+- [ ] Test account for Zapier review team
+- [ ] Live Zaps for each action
+- [ ] Submit for review
+
+**Platform UI:** https://developer.zapier.com/app/245313
 
 ---
 
-## Step 0 — Give Auto the deploy key (one-time)
+## Step 1 — Configure the platform profile
 
-1. Open [Partner Settings → Deploy Keys](https://developer.zapier.com/partner-settings)
-2. Create a **Deploy Key**
-3. Paste it in chat (or run locally):
+In [developer.zapier.com/app/245313](https://developer.zapier.com/app/245313) → **Settings**:
 
-```bash
-mkdir -p ~ && cat > ~/.zapierrc <<'EOF'
-{"deployKey":"PASTE_YOUR_KEY_HERE"}
-EOF
-```
-
-Then Auto can run register + push for you.
----
-
-## Step 1 — Register and push the app
-
-```bash
-cd integrations/zapier-klinky
-npm install
-zapier-platform login          # authenticates CLI via browser
-zapier-platform register "Klinky"
-npm run build
-zapier-platform push
-```
-
-`register` creates the app in the Zapier developer platform.
-`push` uploads the built code. Run `push` on every subsequent update.
+- [ ] Upload logo: 256×256 PNG
+- [ ] Homepage URL: `https://klinky.io`
+- [ ] API docs URL: `https://docs.klinky.io`
 
 ---
 
@@ -50,13 +36,13 @@ Zapier's review team will connect to Klinky using:
 - **Email**: `integration-testing@zapier.com`
 - **Required**: a valid Klinky account with an active API key (`klinky_sk_...`)
 
-Create this account in your Klinky admin panel and attach an API key before submitting for review.
+Create this account in Klinky and attach an API key before submitting for review.
 
 ---
 
 ## Step 3 — Build and test live Zaps
 
-Before submitting, build at least **one live Zap per action** (7 minimum) in the Zapier editor using the `integration-testing@zapier.com` account. Each Zap must run successfully end-to-end.
+Build at least **one live Zap per action** (7 minimum) in the Zapier editor. Each Zap must run successfully end-to-end.
 
 Operations to cover:
 1. Create Link
@@ -69,19 +55,10 @@ Operations to cover:
 
 ---
 
-## Step 4 — Configure the platform profile
-
-In [developer.zapier.com](https://developer.zapier.com) → your app → **Settings**:
-
-- [ ] Upload logo: 256×256 PNG
-- [ ] Homepage URL: `https://klinky.io`
-- [ ] API docs URL: `https://docs.klinky.io`
-
----
-
-## Step 5 — Validate and submit
+## Step 4 — Submit for review
 
 ```bash
+cd integrations/zapier-klinky
 npm run validate    # must pass with zero errors
 ```
 
@@ -89,10 +66,16 @@ Then in the Zapier developer dashboard, click **Submit for Review**. Respond to 
 
 ---
 
-## Step 6 — Beta requirements (post-approval)
+## Step 5 — Beta requirements (post-approval)
 
 - [ ] Publish **10 Zap Templates** via the Zapier template builder
-- [ ] Add a landing page at `klinky.io/integrations/zapier`
+- [x] Landing page at `klinky.io/integrations/zapier`
+
+---
+
+## Security note
+
+If you pasted a deploy key in chat, rotate it afterward at [Partner Settings → Deploy Keys](https://developer.zapier.com/partner-settings).
 
 ---
 
@@ -100,7 +83,6 @@ Then in the Zapier developer dashboard, click **Submit for Review**. Respond to 
 
 | Command | Purpose |
 |---|---|
-| `zapier-platform login` | Authenticate CLI |
-| `zapier-platform register "Klinky"` | Create app (first time only) |
-| `npm run build && zapier-platform push` | Deploy update |
+| `npm run build && npx zapier-platform push` | Deploy update |
 | `npm run validate` | Pre-submission check |
+| `npx zapier-platform versions` | List uploaded versions |
