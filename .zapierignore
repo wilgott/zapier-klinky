@@ -1,0 +1,9 @@
+# Keep the Zapier upload small and JS-only
+**/*.ts
+**/*.md
+.git/**
+build/**
+.zapierrc
+OWNER_INSTRUCTIONS.md
+REGISTRATION.md
+tsconfig.json

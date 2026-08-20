@@ -6,10 +6,25 @@
 
 ## Prerequisites
 
-- [ ] Account at [developer.zapier.com](https://developer.zapier.com)
-- [ ] Zapier CLI installed: `npm install -g zapier-platform-cli`
-- [ ] Node 22 installed (required — see `package.json` engines)
+- [x] Account at [developer.zapier.com](https://developer.zapier.com)
+- [ ] Zapier CLI authenticated (deploy key in `~/.zapierrc`)
+- [x] Node 22 installed (required — see `package.json` engines)
 
+---
+
+## Step 0 — Give Auto the deploy key (one-time)
+
+1. Open [Partner Settings → Deploy Keys](https://developer.zapier.com/partner-settings)
+2. Create a **Deploy Key**
+3. Paste it in chat (or run locally):
+
+```bash
+mkdir -p ~ && cat > ~/.zapierrc <<'EOF'
+{"deployKey":"PASTE_YOUR_KEY_HERE"}
+EOF
+```
+
+Then Auto can run register + push for you.
 ---
 
 ## Step 1 — Register and push the app

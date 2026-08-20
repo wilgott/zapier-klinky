@@ -1,6 +1,6 @@
 import type { ZObject, Bundle } from 'zapier-platform-core';
-import { klinkyRequest } from '../lib/klinkyApi';
-import { buildSingleVariant, buildVariantsFromJson } from '../lib/variants';
+import { klinkyRequest } from '../lib/klinkyApi.js';
+import { buildSingleVariant, buildVariantsFromJson } from '../lib/variants.js';
 
 const perform = async (z: ZObject, bundle: Bundle) => {
   const variants = bundle.inputData.variants_json

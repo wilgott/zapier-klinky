@@ -1,6 +1,6 @@
 import type { ZObject, Bundle } from 'zapier-platform-core';
-import { klinkyRequest } from '../lib/klinkyApi';
-import { buildVariantsFromJson } from '../lib/variants';
+import { klinkyRequest } from '../lib/klinkyApi.js';
+import { buildVariantsFromJson } from '../lib/variants.js';
 
 const updatePerform = async (z: ZObject, bundle: Bundle) => {
   const body: Record<string, unknown> = {};
@@ -39,6 +39,12 @@ export default {
       { key: 'auto_winner_threshold', label: 'Auto Winner Threshold', required: false, type: 'integer' },
     ],
     perform: updatePerform,
+    sample: {
+      id: '00000000-0000-0000-0000-000000000001',
+      slug: 'campaign-link',
+      name: 'Campaign Link Updated',
+      is_active: true,
+    },
   },
 };
 
@@ -57,6 +63,15 @@ export const updateVariants = {
         path: `/public/links/${bundle.inputData.link_id}/variants`,
         body: buildVariantsFromJson(bundle.inputData.variants_json as string),
       }),
+    sample: {
+      id: '00000000-0000-0000-0000-000000000001',
+      slug: 'campaign-link',
+      name: 'Campaign Link',
+      variants: [
+        { label: 'control', destination_url: 'https://example.com/a', weight: 50 },
+        { label: 'treatment', destination_url: 'https://example.com/b', weight: 50 },
+      ],
+    },
   },
 };
 
@@ -73,5 +88,9 @@ export const deleteLink = {
         method: 'DELETE',
         path: `/public/links/${bundle.inputData.link_id}`,
       }),
+    sample: {
+      id: '00000000-0000-0000-0000-000000000001',
+      deleted: true,
+    },
   },
 };

@@ -3,4 +3,7 @@ node_modules/
 *.d.ts
 !jest.config.js
 .env
-.zapierapprc
+# Keep .zapierapprc committed after register (stores app id)
+# Deploy key stays local only:
+.zapierrc
+build/

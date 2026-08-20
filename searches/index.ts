@@ -1,5 +1,5 @@
 import type { ZObject, Bundle } from 'zapier-platform-core';
-import { klinkyRequest } from '../lib/klinkyApi';
+import { klinkyRequest } from '../lib/klinkyApi.js';
 
 export const findLink = {
   key: 'find_link',
@@ -23,7 +23,7 @@ export const findLink = {
 };
 
 export const listLinks = {
-  key: 'list_links',
+  key: 'search_links',
   noun: 'Link',
   display: { label: 'List Links', description: 'Lists Klinky links.' },
   operation: {
